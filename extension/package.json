@@ -1,0 +1,160 @@
+{
+  "name": "ollama-vscode-assistant",
+  "displayName": "Ollama VS Code Assistant",
+  "description": "AI聊天和代码补全助手，基于 Ollama",
+  "version": "1.0.0",
+  "publisher": "ollama-assistant",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Machine Learning",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "ollama",
+    "ai",
+    "chat",
+    "code completion",
+    "assistant"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ollama-assistant.setServerUrl",
+        "title": "Ollama: 设置服务地址"
+      },
+      {
+        "command": "ollama-assistant.selectModel",
+        "title": "Ollama: 选择模型"
+      },
+      {
+        "command": "ollama-assistant.openChat",
+        "title": "Ollama: 打开聊天窗口"
+      },
+      {
+        "command": "ollama-assistant.triggerCompletion",
+        "title": "Ollama: 触发代码补全"
+      },
+      {
+        "command": "ollama-assistant.acceptCompletionLine",
+        "title": "Ollama: 采纳当前补全行"
+      },
+      {
+        "command": "ollama-assistant.acceptCompletionAll",
+        "title": "Ollama: 采纳全部补全"
+      },
+      {
+        "command": "ollama-assistant.cancelCompletion",
+        "title": "Ollama: 取消补全"
+      }
+    ],
+    "configuration": {
+      "title": "Ollama Assistant",
+      "properties": {
+        "ollamaAssistant.backendUrl": {
+          "type": "string",
+          "default": "http://localhost:8000",
+          "description": "后端服务地址"
+        },
+        "ollamaAssistant.ollamaUrl": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Ollama 服务地址"
+        },
+        "ollamaAssistant.selectedModel": {
+          "type": "string",
+          "default": "",
+          "description": "当前选择的模型"
+        },
+        "ollamaAssistant.enableAutoComplete": {
+          "type": "boolean",
+          "default": true,
+          "description": "启用自动代码补全"
+        },
+        "ollamaAssistant.completionDelay": {
+          "type": "number",
+          "default": 500,
+          "description": "代码补全触发延迟（毫秒）"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ollama-assistant",
+          "title": "Ollama Assistant",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "ollama-assistant": [
+        {
+          "type": "webview",
+          "id": "ollama-assistant.chatView",
+          "name": "AI 聊天"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "ollama-assistant.triggerCompletion",
+        "key": "ctrl+shift+space",
+        "mac": "cmd+shift+space",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "ollama-assistant.openChat",
+        "key": "ctrl+shift+c",
+        "mac": "cmd+shift+c"
+      },
+      {
+        "command": "ollama-assistant.acceptCompletionLine",
+        "key": "tab",
+        "mac": "tab",
+        "when": "editorTextFocus && ollamaAssistant.completionActive"
+      },
+      {
+        "command": "ollama-assistant.acceptCompletionAll",
+        "key": "shift+tab",
+        "mac": "shift+tab",
+        "when": "editorTextFocus && ollamaAssistant.completionActive"
+      },
+      {
+        "command": "ollama-assistant.cancelCompletion",
+        "key": "escape",
+        "mac": "escape",
+        "when": "editorTextFocus && ollamaAssistant.completionActive"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "webpack --mode production",
+    "watch": "webpack --mode development --watch",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.3.2",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4"
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "eventsource-parser": "^1.1.1"
+  }
+}
